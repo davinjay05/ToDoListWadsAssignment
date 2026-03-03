@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 import type { NextRequest } from "next/server";
 import { GET } from "@/app/api/docs/openapi/route";
 

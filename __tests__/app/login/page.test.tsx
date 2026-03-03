@@ -22,14 +22,14 @@ describe("LoginPage", () => {
   it("renders sign in title and email/password fields", () => {
     render(<LoginPage />);
     expect(screen.getByText(/sign in to your account/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/email address/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/password/i)).toBeInTheDocument();
   });
 
   it("renders Google and email login buttons", () => {
     render(<LoginPage />);
     expect(screen.getByRole("button", { name: /continue with google/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /sign in with email/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /login with email/i })).toBeInTheDocument();
   });
 
   it("renders link to register", () => {

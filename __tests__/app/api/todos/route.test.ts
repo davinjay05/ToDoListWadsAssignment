@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 import type { NextRequest } from "next/server";
 import { GET, POST } from "@/app/api/todos/route";
 

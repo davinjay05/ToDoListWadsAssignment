@@ -5,7 +5,6 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "types": ["jest", "node"],
     "allowJs": true,
-    "whatwgFetch": true,
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,

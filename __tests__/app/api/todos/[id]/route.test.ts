@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 import type { NextRequest } from "next/server";
 import { PATCH, DELETE } from "@/app/api/todos/[id]/route";
 
