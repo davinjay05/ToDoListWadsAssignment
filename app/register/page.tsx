@@ -57,12 +57,16 @@ export default function RegisterPage() {
 
     const idToken = await result.user.getIdToken();
 
-    await fetch("/api/session", {
+    const sessionRes = await fetch("/api/auth/firebase", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${idToken}`,
       },
     });
+
+    if (!sessionRes.ok) {
+      throw new Error("Failed to create session");
+    }
 
     toast.success("Account created successfully. Welcome!");
 

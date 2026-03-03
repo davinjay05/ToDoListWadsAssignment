@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { auth } from "@/lib/firebase";
-import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,10 +53,15 @@ export default function LoginPage() {
   };
 
   const handleEmailLogin = async () => {
+    if (!email.trim() || !password) {
+      toast.error("Please enter your email and password.");
+      return;
+    }
+
     try {
       setLoading(true);
 
-      const result = await signInWithEmailAndPassword(auth, email, password);
+      const result = await signInWithEmailAndPassword(auth, email.trim(), password);
 
       const idToken = await result.user.getIdToken();
       await createSession(idToken);
@@ -73,9 +78,11 @@ export default function LoginPage() {
       if (error.code === "auth/user-not-found") {
         message = "User not found";
       } else if (error.code === "auth/wrong-password") {
-        message = "wrong password";
+        message = "Wrong password";
       } else if (error.code === "auth/invalid-email") {
-        message = "invalid email format";
+        message = "Invalid email format";
+      } else if (error.code === "auth/invalid-credential") {
+        message = "Invalid email or password";
       }
 
       toast.error(message);
